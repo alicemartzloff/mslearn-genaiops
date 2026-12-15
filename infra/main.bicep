@@ -1,5 +1,5 @@
-targetScope = 'subscription'
-// targetScope = 'resourceGroup'
+// targetScope = 'subscription'
+targetScope = 'resourceGroup'
 
 @minLength(1)
 @maxLength(64)
@@ -110,11 +110,11 @@ var tags = {
 }
 
 // Check if resource group exists and create it if it doesn't
-resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
-  name: resourceGroupName
-  location: location
-  tags: tags
-}
+// resource rg 'Microsoft.Resources/resourceGroups@2021-04-01' = {
+  // name: resourceGroupName
+  // location: location
+  // tags: tags
+// }
 
 // Build dependent resources array conditionally
 // Check if ACR already exists in the user-provided array to avoid duplicates
@@ -128,7 +128,6 @@ var dependentResources = (enableHostedAgents) && !hasAcr ? union(aiProjectDepend
 
 // AI Project module
 module aiProject 'core/ai/ai-project.bicep' = {
-  scope: rg
   name: 'ai-project'
   params: {
     tags: tags
