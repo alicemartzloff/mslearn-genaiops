@@ -364,7 +364,7 @@ def retrieve_and_display_results(eval_object, run):
         f"  Total items  : {len(output_items)}",
         f"  Errored items: {len(errored_items)}",
         f"  Scored items : {len(scored_items)}",
-        "\nAverage Scores (1-5 scale, threshold: 3)",
+        "\nAverage Scores (1-5 scale, threshold: 4)",
     ]
 
     any_scores = False
